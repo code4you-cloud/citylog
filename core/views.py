@@ -753,6 +753,3 @@ class MappaSegnalazioniView(LoginRequiredMixin, View):
             html_content = f.read()
 
         return HttpResponse(html_content, content_type='text/html')
-
-
-
