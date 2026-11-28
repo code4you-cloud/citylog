@@ -83,6 +83,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django_system_info.context_processors.system_info',
+                "core.context_processors.citylog",
             ],
         },
     },
@@ -276,3 +277,6 @@ LOGGING = {
 STRIPE_PUBLIC_KEY = os.getenv('STRIPE_PUBLIC_KEY')
 STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY')
 STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET')
+
+# Server API to connect
+API_CITYLOG_BASE_URL = os.getenv("API_CITYLOG_BASE_URL", "https://api.citylog.cloud")

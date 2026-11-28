@@ -197,6 +197,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // DATI INIZIALI DALLA VIEW
   const trendData = {{ chart_attuali_data|safe }};
   const quartieriData = {{ chart_quartieri_data|safe }};
+
+  // SERVER API
+  const API_BASE = "https://api.citylog.cloud";
   
   console.log('🚀 Inizializzazione dashboard Strade');
   
@@ -639,8 +642,8 @@ document.addEventListener('DOMContentLoaded', function() {
     currentQuartiere = quartiere;
     
     const url = quartiere && quartiere !== 'all'
-        ? `https://api.citylog.cloud/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
-        : `https://api.citylog.cloud/quartieri/segnalazioni-quartiere`;
+        ? `${API_BASE}/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
+        : `${API_BASE}/quartieri/segnalazioni-quartiere`;
 
     console.log('🔄 Aggiornamento dashboard per quartiere:', quartiere);
 

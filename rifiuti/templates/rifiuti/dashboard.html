@@ -186,6 +186,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const quartieriData = {{ chart_quartieri_data|safe }};
   const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#6366f1', '#84cc16'];
 
+  // SERVER API
+  const API_BASE = "https://api.citylog.cloud";
+
   console.log('🔍 DEBUG - trendData:', trendData);
   console.log('🔍 DEBUG - quartieriData:', quartieriData);
 
@@ -432,8 +435,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // -----------------------------
   function updateDashboard(quartiere) {
     const url = quartiere && quartiere !== 'all'
-      ? `https://api.citylog.cloud/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
-      : `https://api.citylog.cloud/quartieri/segnalazioni-quartiere`;
+      ? `${API_BASE}/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
+      : `${API_BASE}/quartieri/segnalazioni-quartiere`;
 
     fetch(url, {
       headers: { 'accept': 'application/json' }

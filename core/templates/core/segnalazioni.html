@@ -757,6 +757,9 @@
 <script src="https://unpkg.com/exif-js@2.3.0/exif.js"></script>
 <script>
 
+// -- SERVER API -- 
+const API_BASE = "https://api.citylog.cloud";
+
 // ── STATO GLOBALE ──
 const STATE = {
     markers: [],
@@ -1359,23 +1362,23 @@ async function loadLayer(layerName, city) {
 
     const config = {
         rifiuti: {
-            urls: [`https://api.citylog.cloud/rifiuti/no-auth?city=${encodeURIComponent(city)}`],
+            urls: [`${API_BASE}/rifiuti/no-auth?city=${encodeURIComponent(city)}`],
             types: ['rifiuti'],
             cluster: clusters.rifiuti,
             label: 'Rifiuti'
         },
         ambiente: {
             urls: [
-                `https://api.citylog.cloud/piantumazione/no-auth?city=${encodeURIComponent(city)}`,
-                `https://api.citylog.cloud/censimento/no-auth?city=${encodeURIComponent(city)}`,
-                `https://api.citylog.cloud/tronchi/no-auth?city=${encodeURIComponent(city)}`
+                `${API_BASE}/piantumazione/no-auth?city=${encodeURIComponent(city)}`,
+                `${API_BASE}/censimento/no-auth?city=${encodeURIComponent(city)}`,
+                `${API_BASE}/tronchi/no-auth?city=${encodeURIComponent(city)}`
             ],
             types: ['piantumazioni', 'censimento', 'tronchi'],
             cluster: clusters.ambiente,
             label: 'Ambiente'
         },
         buche: {
-            urls: [`https://api.citylog.cloud/strade/no-auth?city=${encodeURIComponent(city)}`],
+            urls: [`${API_BASE}/strade/no-auth?city=${encodeURIComponent(city)}`],
             types: ['buche'],
             cluster: clusters.buche,
             label: 'Buche'
@@ -1649,7 +1652,7 @@ async function syncQuartieriToServer() {
     showStatus(`Sincronizzazione di ${daInviare.length} quartieri...`);
 
     try {
-        const response = await fetch('https://api.citylog.cloud/quartieri/batch-update', {
+        const response = await fetch('${API_BASE}/quartieri/batch-update', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

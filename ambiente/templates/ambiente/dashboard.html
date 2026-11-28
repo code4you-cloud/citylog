@@ -647,8 +647,8 @@ document.addEventListener('DOMContentLoaded', function() {
     currentQuartiere = quartiere;
     
     const url = quartiere && quartiere !== 'all'
-        ? `https://api.citylog.cloud/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
-        : `https://api.citylog.cloud/quartieri/segnalazioni-quartiere`;
+        ? `{{ API_CITYLOG_BASE_URL }}/quartieri/segnalazioni-quartiere?quartiere=${encodeURIComponent(quartiere)}`
+        : `{{ API_CITYLOG_BASE_URL }}/quartieri/segnalazioni-quartiere`;
 
     console.log('🔄 Aggiornamento dashboard per quartiere:', quartiere);
 
